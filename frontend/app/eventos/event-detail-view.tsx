@@ -69,7 +69,20 @@ const digitalPlacements = [
   { station: 'BTL', format: 'Evento BTL', quantity: '1' },
 ]
 
-const areas = ['Comercial', 'Pauta', 'Técnica', 'Radio', 'Digital', 'BTL']
+const areas = [
+  { nombre: 'Comercial', estado: 'listo' },
+  { nombre: 'Pauta', estado: 'en_preparacion' },
+  { nombre: 'BTL', estado: 'en_preparacion' },
+  { nombre: 'Técnica', estado: 'en_preparacion' },
+  { nombre: 'Radio', estado: 'notificado' },
+  { nombre: 'Digital', estado: 'listo' },
+] as const
+
+const areaStatusLabels = {
+  listo: 'Listo',
+  en_preparacion: 'En preparación',
+  notificado: 'Notificado',
+} as const
 
 const orders = [
   { id: 'OP-2026-0042', client: 'Aurora Cosmética S.A.S.', version: 'v2' },
@@ -214,14 +227,14 @@ export default function EventDetailView({ eventId }: { eventId: string }) {
                 </div>
               </div>
               <p className="detail-empty-copy">
-                La OP no incluye avances de preparación. Los estados de cada área aún no están registrados.
+                Estado de referencia para cada área.
               </p>
               <ul className="detail-area-list">
                 {areas.map((area) => (
-                  <li key={area}>
-                    <span className="detail-area-mark" aria-hidden="true" />
-                    <span>{area}</span>
-                    <small>Sin registro</small>
+                  <li key={area.nombre}>
+                    <span className={`detail-area-mark is-${area.estado}`} aria-hidden="true" />
+                    <span>{area.nombre}</span>
+                    <small>{areaStatusLabels[area.estado]}</small>
                   </li>
                 ))}
               </ul>

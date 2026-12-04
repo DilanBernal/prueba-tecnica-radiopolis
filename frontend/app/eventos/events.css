@@ -657,6 +657,21 @@
   border-radius: 50%;
 }
 
+.detail-area-mark.is-listo {
+  border-color: #7a9e7e;
+  background: #7a9e7e;
+}
+
+.detail-area-mark.is-en-preparacion {
+  border-color: #d9a441;
+  background: #d9a441;
+}
+
+.detail-area-mark.is-notificado {
+  border-color: #c9b9ac;
+  background: #e8ddd3;
+}
+
 .detail-area-list small {
   margin-left: auto;
   color: var(--events-muted);
