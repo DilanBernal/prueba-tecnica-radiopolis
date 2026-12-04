@@ -151,7 +151,38 @@
   border: 2px dashed var(--register-border);
   border-radius: 8px;
   background: var(--register-pill);
+  color: var(--register-text);
+  cursor: pointer;
   text-align: center;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.register-op-dropzone:hover,
+.register-op-dropzone.is-dragging {
+  border-color: var(--register-accent);
+  background: #fff7f1;
+}
+
+.register-op-dropzone.is-disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.register-op-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.register-op-file-input:focus-visible + .register-op-dropzone {
+  outline: 2px solid var(--register-accent);
+  outline-offset: 3px;
 }
 
 .register-op-upload-icon {
@@ -200,6 +231,45 @@
   white-space: nowrap;
 }
 
+.register-op-upload-note,
+.register-op-empty {
+  margin: 0;
+  color: var(--register-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.register-op-feedback,
+.register-op-review-note {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--register-border);
+  border-radius: 6px;
+  background: var(--register-pill);
+  color: var(--register-text);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.register-op-feedback.is-error,
+.register-op-review-note {
+  border-color: #e6b7ad;
+  background: #fff2ef;
+  color: #8d3f32;
+}
+
+.register-op-feedback.is-success {
+  border-color: #c6d6c6;
+  background: #f0f6f0;
+  color: #355a39;
+}
+
+.register-op-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .register-op-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -238,14 +308,20 @@
   line-height: 20px;
 }
 
-.register-op-field input[readonly],
-.register-op-field textarea[readonly] {
-  cursor: default;
-}
-
 .register-op-field textarea {
   min-height: 82px;
   resize: vertical;
+}
+
+.register-op-field input:focus-visible,
+.register-op-field textarea:focus-visible {
+  border-color: var(--register-accent);
+  outline: 2px solid rgb(200 121 65 / 18%);
+  outline-offset: 1px;
+}
+
+.register-op-field input[aria-invalid="true"] {
+  border-color: #b85c4a;
 }
 
 .register-op-field small {
@@ -268,54 +344,49 @@
   grid-column: 1 / -1;
 }
 
-.register-op-select {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.register-op-select span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.register-op-select svg {
-  flex: 0 0 auto;
-  color: var(--register-muted);
-}
-
-.register-op-version {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: 8px;
-  color: var(--register-muted);
-  font-size: 13px;
-  line-height: 18px;
-}
-
-.register-op-checkbox {
-  display: grid;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 4px;
-  background: var(--register-accent);
-  color: #fff;
-}
-
-.register-op-checkbox svg {
-  width: 12px;
-  height: 12px;
-}
-
 .register-op-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
+}
+
+.register-op-saved-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.register-op-saved-list li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--register-border);
+}
+
+.register-op-saved-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.register-op-saved-copy span {
+  overflow: hidden;
+  color: var(--register-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.register-op-version-count {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--register-muted);
+  font-size: 12px;
 }
 
 .register-op-button {
@@ -357,6 +428,11 @@
 
 .register-op-button-primary:hover {
   background: var(--register-accent-hover);
+}
+
+.register-op-button-primary:disabled {
+  background: #c8b7a9;
+  cursor: not-allowed;
 }
 
 .register-op-button:focus-visible {

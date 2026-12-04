@@ -14,7 +14,8 @@ La aplicación centraliza esa información, asocia OP–evento–cliente, respet
 - **Autorización:** RLS de Supabase para filas + vistas por rol para ocultar columnas financieras.
 - **Almacenamiento de PDFs:** Supabase Storage o Google Drive (PDFs originales de OP y cotización).
 - **Sincronización con Google Workspace:** Route Handlers de Next.js y/o n8n (opcional, no bloqueante).
-- **Extracción de PDF:** Route Handler `/api/parse-pdf` que convierte el PDF a Markdown/JSON estructurado con validación por schema (Zod) y LLM.
+- **Extracción de PDF:** Route Handler `/api/parse-pdf` usa `@firecrawl/pdf-inspector` para procesar PDF con texto seleccionable en el servidor, extrae campos generales de OP y los valida con Zod; no envía el documento a un servicio externo.
+- **Registro de OP (prototipo):** la revisión y las versiones se mantienen solo en memoria de la sesión; no hay persistencia ni OCR para PDF escaneados.
 - **Notificaciones:** Route Handler `/api/notify` que consulta vistas filtradas por rol; nunca incluye montos a Técnica, Radio ni Digital.
 
 ## Estructura del repositorio

@@ -53,6 +53,7 @@ DESIGN.MD          # Fuente de verdad visual (colores, tipografía, componentes)
 ## Reglas importantes
 
 - La OP no se edita: los cambios generan una nueva `op_version`.
+- El registro de OP desde PDF es un prototipo: extrae datos generales de PDF con texto seleccionable y mantiene las OP/versiones solo en memoria de la sesión.
 - Los montos solo los ven Comercial, Pauta y BTL. Nunca incluirlos en vistas, notificaciones ni exports de otras áreas.
 - No usar datos reales ni credenciales en el repositorio. Solo datos ficticios en `supabase/seed.sql`.
 - La service role key de Supabase nunca va al cliente.
@@ -65,5 +66,6 @@ DESIGN.MD          # Fuente de verdad visual (colores, tipografía, componentes)
 | `pnpm dev` (en `frontend/`) | Servidor de desarrollo |
 | `pnpm build` / `pnpm start` | Build y ejecución de producción |
 | `pnpm lint` | Lint del frontend |
+| `pnpm test` | Pruebas focalizadas del parser de OP |
 | `pnpm exec supabase status` | Estado y credenciales locales |
 | `pnpm exec supabase db reset` | Recrear la base local con migraciones y seed |

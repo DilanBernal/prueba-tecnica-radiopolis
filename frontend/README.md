@@ -28,6 +28,12 @@ supabase --workdir .. db reset
 
 Copy `.env.example` to `.env.local` and fill in the local URL and publishable key shown by `supabase --workdir .. status`. Do not put a service-role key in frontend environment variables. Schema migrations and fictional seed data belong in the root `supabase` directory.
 
+## OP registration prototype
+
+The registration page accepts PDFs with selectable text and extracts general OP fields with `@firecrawl/pdf-inspector`. Scanned PDFs are rejected; OCR is not enabled. Extracted values can be reviewed and corrected, and OP versions are kept only in the current page session. Neither the PDF nor OP data is persisted.
+
+Run the focused extraction tests from this directory with `pnpm test`.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

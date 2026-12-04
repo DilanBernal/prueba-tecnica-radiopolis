@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <main className="login-page">
@@ -7,15 +9,9 @@ export default function Home() {
           <h1 className="login-title" id="login-title">
             Accede a tu espacio de trabajo
           </h1>
-          <p className="login-description">
-            Ingresa con tu cuenta corporativa
-          </p>
-          <button className="google-button" type="button">
-            <svg
-              aria-hidden="true"
-              className="google-icon"
-              viewBox="0 0 24 24"
-            >
+          <p className="login-description">Ingresa con tu cuenta corporativa</p>
+          <Link href="/eventos" className="google-button" type="button">
+            <svg aria-hidden="true" className="google-icon" viewBox="0 0 24 24">
               <path
                 fill="#4285F4"
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.09-1.92 3.28-4.74 3.28-8.09Z"
@@ -34,10 +30,10 @@ export default function Home() {
               />
             </svg>
             <span>Continuar con Google</span>
-          </button>
+          </Link>
         </section>
         <p className="login-footer">Gestión de eventos</p>
       </div>
     </main>
-  )
+  );
 }
