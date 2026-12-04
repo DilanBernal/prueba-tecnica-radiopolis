@@ -663,6 +663,36 @@
   font-size: 10px;
 }
 
+.detail-op-list {
+  display: grid;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail-op-list li {
+  display: grid;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid #f3ede7;
+  font-size: 12px;
+}
+
+.detail-op-list small {
+  color: var(--events-muted);
+  font-size: 10px;
+}
+
+.detail-op-link {
+  color: #c87941;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-op-link:hover {
+  color: #ae642e;
+}
+
 .detail-person-row {
   display: flex;
   align-items: center;
