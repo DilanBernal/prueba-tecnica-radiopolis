@@ -17,8 +17,6 @@ La aplicación centraliza esa información, asocia OP–evento–cliente, respet
 - **Extracción de PDF:** Route Handler `/api/parse-pdf` que convierte el PDF a Markdown/JSON estructurado con validación por schema (Zod) y LLM.
 - **Notificaciones:** Route Handler `/api/notify` que consulta vistas filtradas por rol; nunca incluye montos a Técnica, Radio ni Digital.
 
-**No se usa NestJS ni Angular.** Se consideraron, pero la prueba valora criterio y modelado de datos, no sobrecarga empresarial. Si el equipo crece y el backend se complejiza, el primer candidato a extraerse como servicio independiente es `/api/parse-pdf`.
-
 ## Estructura del repositorio
 
 ```
@@ -36,21 +34,26 @@ La aplicación centraliza esa información, asocia OP–evento–cliente, respet
 │   ├── auth/               # Helpers de sesión y rol
 │   ├── schemas/            # Schemas Zod (incluye schema de extracción de OP)
 │   └── google/             # Clientes de Google Workspace
-├── db/
+├── supabase/
+│   ├── config.toml         # Configuración de Supabase local
 │   ├── migrations/         # Migraciones SQL versionadas
 │   └── seed.sql            # Datos ficticios para desarrollo y prototipo
 ├── types/                  # Tipos generados desde Supabase
 └── AGENTS.md
 ```
 
-## Setup commands
+## Directories
+- `/frontend` Aca esta almacenado el frontend de nextjs
 
+## Setup commands
+- Entrar a la carpeta del frontend `cd ./frontend`
 - Instalar dependencias: `pnpm install`
 - Iniciar servidor de desarrollo: `pnpm dev`
 - Correr tests: `pnpm test`
 - Lint: `pnpm lint`
 - Type check: `pnpm typecheck`
-- Aplicar migraciones locales: `supabase db reset` (o `pnpm db:migrate`)
+- Iniciar Supabase local: `supabase --workdir .. start` (con Docker Desktop activo)
+- Aplicar migraciones locales: `supabase --workdir .. db reset`
 - Generar tipos desde Supabase: `pnpm db:types`
 
 ## Code style
@@ -125,3 +128,17 @@ Reglas de integridad clave:
 - **No proponer microservicios, NestJS ni Angular** salvo que el usuario lo pida explícitamente; la decisión está tomada y justificada.
 - **Mantener los datos de ejemplo ficticios.** Nunca introducir datos reales ni credenciales.
 - **Si una instrucción del usuario contradice este archivo, gana el usuario**; actualizar este archivo si la contradicción es permanente.
+
+## Diseño e interfaz (UI)
+- La fuente de verdad visual del proyecto está en `DESIGN.md`.
+- Antes de crear componentes UI, pantallas o cambios de estilos/tokens, lee `DESIGN.md` y sigue sus reglas de color, tipografía, espaciado y componentes.
+
+### Stitch MCP
+- Reutilizar el proyecto Stitch **Radiopolis - Login** para pantallas de autenticación; no preguntarle al usuario qué proyecto usar mientras siga accesible.
+- **Project ID:** `78585669911023398`. En herramientas Stitch que reciben `projectId`, pasar este ID sin el prefijo `projects/`.
+- **Design system:** `assets/f374690f3fd641bba5c6618dd82097d8`.
+- Pantallas existentes:
+  - Escritorio: `fd7fb260718a4e8cac6b003d19aee5f0` — `projects/78585669911023398/screens/fd7fb260718a4e8cac6b003d19aee5f0`.
+  - Móvil: `fd52f64bfa8748ba86ac7e6950c92d5c` — `projects/78585669911023398/screens/fd52f64bfa8748ba86ac7e6950c92d5c`.
+- Acceder mediante la conexión MCP `stitch` ya configurada. Para retomar el trabajo, listar las pantallas del proyecto o consultar sus detalles con las herramientas Stitch; usar `edit_screens` para modificar pantallas existentes y `generate_screen_from_text` para crear variantes nuevas.
+- Mantener `DESIGN.MD` como fuente de verdad visual y revisar que el resultado de Stitch conserve sus tokens. No guardar API keys ni credenciales del MCP en este archivo o en el repositorio.
