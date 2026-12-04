@@ -182,10 +182,12 @@ export default function RegisterOrderPage() {
               </div>
             </div>
           </div>
-          <label className="register-op-version">
-            <input type="checkbox" checked readOnly />
+          <div className="register-op-version">
+            <span className="register-op-checkbox" aria-hidden="true">
+              <CheckIcon />
+            </span>
             <span>Marcar como versión vigente</span>
-          </label>
+          </div>
         </section>
 
         <footer className="register-op-actions">
