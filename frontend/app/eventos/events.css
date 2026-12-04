@@ -226,7 +226,7 @@
   margin-top: 2px;
 }
 
-.event-card-footer a {
+.event-card-link {
   color: var(--events-accent);
   font-size: 13px;
   font-weight: 600;
@@ -234,7 +234,7 @@
   transition: color 150ms ease-out;
 }
 
-.event-card-footer a:hover {
+.event-card-link:hover {
   color: var(--events-accent-hover);
 }
 

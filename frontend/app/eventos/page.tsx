@@ -17,6 +17,7 @@ const areas = ["Pauta", "Radio", "Digital", "BTL"]
 
 const events = [
   {
+    id: "festival-gastronomico-ejemplo",
     title: "Festival Gastronómico de Ejemplo",
     status: "2 OP legalizadas",
     statusTone: "confirmed",
@@ -86,7 +87,9 @@ export default function UpcomingEventsPage() {
                 {areas.map((area) => <span className="area-chip" key={area}>{area}</span>)}
               </div>
               <footer className="event-card-footer">
-                <Link href="/eventos/op90001">Ver detalle <span aria-hidden="true">→</span></Link>
+                <Link className="event-card-link" href={`/eventos/${event.id}`}>
+                  Ver detalle <span aria-hidden="true">→</span>
+                </Link>
               </footer>
             </article>
           ))}
