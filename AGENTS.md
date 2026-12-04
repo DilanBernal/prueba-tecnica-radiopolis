@@ -46,7 +46,7 @@ La aplicación centraliza esa información, asocia OP–evento–cliente, respet
 - `/frontend` Aca esta almacenado el frontend de nextjs
 
 ## Setup commands
-- Entrar a la carpeta del frontend `cd ./frontend`
+- Entrar a la carpeta del frontend `cd ./frontend` si vas a trabajar con frontend
 - Instalar dependencias: `pnpm install`
 - Iniciar servidor de desarrollo: `pnpm dev`
 - Correr tests: `pnpm test`
@@ -64,6 +64,7 @@ La aplicación centraliza esa información, asocia OP–evento–cliente, respet
 - **Server Components por defecto.** Usar `'use client'` solo cuando se requiera interactividad.
 - **Nombres de archivos en kebab-case**; nombres de componentes en PascalCase.
 - **Consultas a Supabase:** siempre a través de las vistas por rol, nunca a tablas con montos desde componentes visibles a áreas no autorizadas.
+- **No sobreescribir rutas si no se te esta pidiendo**: Si te estoy pidiendo que generes una pantalla y en la ruta que lo planeaste ya hay una pantalla tienes que buscar una ruta distinta que se adapte igual de bien al contexto de la pantalla
 
 ## Reglas de dominio (no negociables)
 
@@ -93,6 +94,9 @@ Reglas de integridad clave:
 - `area.puede_ver_valores` determina qué áreas consultan vistas con montos.
 - Índices en todas las FKs y en `evento.fecha_inicio`, `evento.estado`, `notificacion.fecha_envio`, `log_cambio.fecha`.
 
+## Datos de ejemplo
+- Usa los archivos en `.vscode\docs\OP de ejemplo.md` y `.vscode\docs\OP de ejemplo 2.md` para guiarte de los datos que salen en op
+ 
 ## Seguridad
 
 - **Nunca usar datos reales de clientes ni credenciales en el repositorio.** Solo datos ficticios en `db/seed.sql`.

@@ -3,6 +3,7 @@
 		"@supabase/supabase-js": "^2.120.0"
 	},
 	"devDependencies": {
+		"@firecrawl/pdf-inspector": "^1.27.2",
 		"supabase": "^3.5.0"
 	}
 }
