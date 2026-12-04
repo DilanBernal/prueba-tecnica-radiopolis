@@ -41,6 +41,26 @@
   font-weight: 500;
 }
 
+.topbar-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.topbar-nav a {
+  color: #6B5D52;
+  text-decoration: none;
+}
+
+.topbar-nav a:hover,
+.topbar-nav a[aria-current="page"] {
+  color: #C87941;
+}
+
+.topbar-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
 .op-order-user {
   display: flex;
   align-items: center;
@@ -609,15 +629,26 @@
 
 @media (max-width: 680px) {
   .op-order-header {
+    flex-wrap: wrap;
     min-height: 58px;
-    padding: 0 16px;
+    gap: 8px 12px;
+    padding: 8px 16px;
   }
 
   .op-order-brand {
     font-size: 15px;
   }
 
+  .topbar-nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12px;
+  }
+
   .op-order-user {
+    margin-left: auto;
     gap: 8px;
     font-size: 11px;
   }

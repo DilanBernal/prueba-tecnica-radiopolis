@@ -59,6 +59,11 @@ export default function TecnicaDashboard() {
           <Link className="tecnica-brand" href="/eventos">
             Radiopolis Eventos
           </Link>
+          <nav className="topbar-nav" aria-label="Navegación principal">
+            <Link href="/eventos">Eventos</Link>
+            <Link href="/mi-area/tecnica">Mi área</Link>
+            <Link href="/registrar-op">Registrar OP</Link>
+          </nav>
           <div className="tecnica-user">
             <span>Carlos Ruiz · Técnica</span>
             <span className="tecnica-avatar" aria-label="Carlos Ruiz">CR</span>

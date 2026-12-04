@@ -89,6 +89,11 @@ export default function RegisterOrderPage() {
           <Link className="register-op-brand" href="/eventos">
             Radiopolis Eventos
           </Link>
+          <nav className="topbar-nav" aria-label="Navegación principal">
+            <Link href="/eventos">Eventos</Link>
+            <Link href="/mi-area/tecnica">Mi área</Link>
+            <Link href="/registrar-op">Registrar OP</Link>
+          </nav>
           <div className="register-op-user">
             <span>Laura Gómez · Pauta</span>
             <span className="register-op-avatar" aria-label="Laura Gómez">LG</span>

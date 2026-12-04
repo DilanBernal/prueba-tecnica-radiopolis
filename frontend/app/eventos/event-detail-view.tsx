@@ -124,6 +124,11 @@ export default function EventDetailView({ eventId }: { eventId: string }) {
     <main className="events-page" lang="es">
       <header className="events-header">
         <Link className="events-brand" href="/eventos">Radiopolis Eventos</Link>
+        <nav className="topbar-nav" aria-label="Navegación principal">
+          <Link href="/eventos">Eventos</Link>
+          <Link href="/mi-area/tecnica">Mi área</Link>
+          <Link href="/registrar-op">Registrar OP</Link>
+        </nav>
         <div className="events-user">
           <span>Orden No. OP90001</span>
           <span className="events-avatar" aria-hidden="true">RP</span>

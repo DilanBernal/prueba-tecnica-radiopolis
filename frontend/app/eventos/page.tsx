@@ -37,6 +37,11 @@ export default function UpcomingEventsPage() {
         <Link className="events-brand" href="/" aria-label="Radiopolis Eventos">
           Radiopolis Eventos
         </Link>
+        <nav className="topbar-nav" aria-label="Navegación principal">
+          <Link href="/eventos">Eventos</Link>
+          <Link href="/mi-area/tecnica">Mi área</Link>
+          <Link href="/registrar-op">Registrar OP</Link>
+        </nav>
         <div className="events-user">
           <span>Laura Gómez · Pauta</span>
           <span className="events-avatar" aria-hidden="true">LG</span>
