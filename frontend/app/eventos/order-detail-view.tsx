@@ -74,7 +74,20 @@ const digitalPlacements = [
   { channel: 'BTL', format: 'Evento BTL', quantity: '1' },
 ]
 
-const areas = ['Comercial', 'Pauta', 'Técnica', 'Radio', 'Digital', 'BTL']
+const areas = [
+  { nombre: 'Comercial', estado: 'listo' },
+  { nombre: 'Pauta', estado: 'en_preparacion' },
+  { nombre: 'BTL', estado: 'en_preparacion' },
+  { nombre: 'Técnica', estado: 'en_preparacion' },
+  { nombre: 'Radio', estado: 'notificado' },
+  { nombre: 'Digital', estado: 'listo' },
+] as const
+
+const areaStatusLabels = {
+  listo: 'Listo',
+  en_preparacion: 'En preparación',
+  notificado: 'Notificado',
+} as const
 
 export default function OrderDetailView({
   eventId,
@@ -285,13 +298,13 @@ export default function OrderDetailView({
                   <h2 id="areas-title">Preparación por área</h2>
                 </div>
               </div>
-              <p className="op-order-area-note">Los estados de preparación se registran aparte del documento de pauta.</p>
+              <p className="op-order-area-note">Estado de referencia; los avances se registran en Mi área.</p>
               <ul className="op-order-area-list">
                 {areas.map((area) => (
-                  <li key={area}>
-                    <span className="op-order-area-dot" aria-hidden="true" />
-                    <span>{area}</span>
-                    <small>Sin registro</small>
+                  <li key={area.nombre}>
+                    <span className={`op-order-area-dot is-${area.estado}`} aria-hidden="true" />
+                    <span>{area.nombre}</span>
+                    <small>{areaStatusLabels[area.estado]}</small>
                   </li>
                 ))}
               </ul>

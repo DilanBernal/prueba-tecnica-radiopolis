@@ -515,6 +515,21 @@
   border-radius: 50%;
 }
 
+.op-order-area-dot.is-listo {
+  border-color: #7a9e7e;
+  background: #7a9e7e;
+}
+
+.op-order-area-dot.is-en-preparacion {
+  border-color: #d9a441;
+  background: #d9a441;
+}
+
+.op-order-area-dot.is-notificado {
+  border-color: #c9b9ac;
+  background: #e8ddd3;
+}
+
 .op-order-area-list small {
   margin-left: auto;
   color: var(--op-muted);
