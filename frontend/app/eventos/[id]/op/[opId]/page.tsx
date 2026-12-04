@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import OrderDetailView from '../../../order-detail-view'
 
 export const metadata: Metadata = {
@@ -6,7 +7,25 @@ export const metadata: Metadata = {
   description: 'Detalle operativo de una orden de pauta.',
 }
 
-export default async function OrderDetailPage({
+export default function OrderDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string; opId: string }>
+}) {
+  return (
+    <Suspense fallback={
+      <main className="op-order-page" lang="es">
+        <div className="op-order-content">
+          <p role="status">Cargando orden de pauta…</p>
+        </div>
+      </main>
+    }>
+      <OrderDetailContent params={params} />
+    </Suspense>
+  )
+}
+
+async function OrderDetailContent({
   params,
 }: {
   params: Promise<{ id: string; opId: string }>
