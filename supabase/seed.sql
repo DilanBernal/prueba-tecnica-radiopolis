@@ -1,0 +1,1 @@
+-- Add fictional seed data after the database schema is defined.
