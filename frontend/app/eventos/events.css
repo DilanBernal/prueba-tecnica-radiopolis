@@ -171,11 +171,23 @@
   color: #557659;
 }
 
+.event-clients {
+  display: grid;
+  gap: 5px;
+}
+
 .event-details,
 .event-client {
   margin: 0;
   font-size: 14px;
   line-height: 20px;
+}
+
+.event-client {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .event-details {
@@ -184,6 +196,12 @@
 
 .event-client {
   color: var(--events-text);
+}
+
+.event-order {
+  flex: 0 0 auto;
+  color: var(--events-muted);
+  font-size: 12px;
 }
 
 .event-areas {

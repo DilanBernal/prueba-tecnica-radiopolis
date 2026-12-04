@@ -1,0 +1,397 @@
+.register-op-page {
+  --register-canvas: #faf7f2;
+  --register-surface: #fff;
+  --register-pill: #f3ece3;
+  --register-text: #2d241e;
+  --register-muted: #6b5d52;
+  --register-accent: #c87941;
+  --register-accent-hover: #ae642e;
+  --register-border: #e8ddd3;
+  --register-ready: #7a9e7e;
+  min-height: 100vh;
+  background: var(--register-canvas);
+  color: var(--register-text);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.register-op-page *,
+.register-op-page *::before,
+.register-op-page *::after {
+  box-sizing: border-box;
+}
+
+.register-op-header {
+  height: 64px;
+  border-bottom: 1px solid var(--register-border);
+  background: var(--register-surface);
+}
+
+.register-op-header-inner {
+  display: flex;
+  width: min(100%, 960px);
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.register-op-brand {
+  color: var(--register-text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+}
+
+.register-op-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--register-muted);
+  font-size: 14px;
+}
+
+.register-op-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8c9a8;
+  color: var(--register-text);
+  font-size: 12px;
+}
+
+.register-op-content {
+  display: flex;
+  width: min(100%, 720px);
+  flex-direction: column;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+.register-op-intro {
+  display: grid;
+  gap: 4px;
+}
+
+.register-op-intro h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 36px;
+}
+
+.register-op-intro p,
+.register-op-card-heading p {
+  margin: 0;
+  color: var(--register-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.register-op-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--register-border);
+  border-radius: 8px;
+  background: var(--register-surface);
+  box-shadow: 0 2px 8px rgb(45 36 30 / 4%);
+}
+
+.register-op-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  line-height: 24px;
+}
+
+.register-op-card-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.register-op-dropzone {
+  display: flex;
+  min-height: 152px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border: 2px dashed var(--register-border);
+  border-radius: 8px;
+  background: var(--register-pill);
+  text-align: center;
+}
+
+.register-op-upload-icon {
+  display: grid;
+  color: var(--register-accent);
+}
+
+.register-op-dropzone strong {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.register-op-dropzone > span:last-child {
+  color: var(--register-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.register-op-file {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.register-op-file-status {
+  display: grid;
+  flex: 0 0 auto;
+  color: var(--register-ready);
+}
+
+.register-op-file-name {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.register-op-file-meta {
+  margin-left: auto;
+  color: var(--register-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.register-op-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.register-op-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.register-op-field > label {
+  color: var(--register-text);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.register-op-field > label > span {
+  color: var(--register-accent);
+}
+
+.register-op-field input,
+.register-op-field textarea,
+.register-op-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--register-border);
+  border-radius: 4px;
+  background: var(--register-surface);
+  color: var(--register-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.register-op-field input[readonly],
+.register-op-field textarea[readonly] {
+  cursor: default;
+}
+
+.register-op-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.register-op-field small {
+  color: var(--register-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.register-op-sensitive-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.register-op-sensitive-label svg {
+  color: var(--register-muted);
+}
+
+.register-op-field-wide {
+  grid-column: 1 / -1;
+}
+
+.register-op-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.register-op-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.register-op-select svg {
+  flex: 0 0 auto;
+  color: var(--register-muted);
+}
+
+.register-op-version {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  color: var(--register-muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.register-op-version input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--register-accent);
+}
+
+.register-op-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.register-op-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.register-op-button-secondary {
+  border-color: var(--register-border);
+  background: var(--register-surface);
+  color: var(--register-text);
+}
+
+.register-op-button-secondary:hover {
+  background: var(--register-canvas);
+}
+
+.register-op-button-primary {
+  padding-right: 24px;
+  padding-left: 24px;
+  background: var(--register-accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.register-op-button-primary:hover {
+  background: var(--register-accent-hover);
+}
+
+.register-op-button:focus-visible {
+  outline: 2px solid var(--register-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .register-op-header {
+    height: 58px;
+  }
+
+  .register-op-header-inner {
+    padding: 0 16px;
+  }
+
+  .register-op-brand {
+    font-size: 15px;
+  }
+
+  .register-op-user {
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .register-op-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .register-op-content {
+    gap: 20px;
+    padding: 24px 16px 36px;
+  }
+
+  .register-op-intro h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  .register-op-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .register-op-user > span:first-child {
+    display: none;
+  }
+
+  .register-op-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .register-op-field-wide {
+    grid-column: auto;
+  }
+
+  .register-op-file-meta {
+    display: none;
+  }
+
+  .register-op-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
